@@ -39,7 +39,7 @@ Official guidance:
 
 - [ ] Have at least one graph-edge-coloring expert audit the proof, especially
   Lemma 3.2 and Theorem 5.2.
-- [ ] Verify the page-specific claims against a retained copy of the 1997
+- [x] Verify the page-specific claims against a retained copy of the 1997
   article, including the complete isomorphism of its Figure 1.
 - [ ] Add the author's durable email address and full postal address required
   by the target journal; add an ORCID if available.

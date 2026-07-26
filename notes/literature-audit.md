@@ -8,6 +8,12 @@ Hilton and Zhao state their Conjecture 1 on page 206:
 > \(\Delta(G)>\frac13|V(G)|\). Let \(G^*\) be obtained from \(G\) by splitting
 > one vertex into two vertices. Then \(G^*\) is critical.
 
+The printed final sentence actually says "\(G\) is critical" rather than
+"\(G^*\) is critical." This is an evident typographical slip: the preceding
+setup asks when the split graph \(G^*\) is critical, the subsequent lemmas and
+Theorem 2 concern \(G^*\), and every later paper states the conclusion for
+\(G^*\).
+
 Immediately before the conjecture, the paper describes Figure 1:
 
 - \(G^*\) is obtained from a cubic graph by splitting one vertex;
@@ -18,6 +24,18 @@ Immediately before the conjecture, the paper describes Figure 1:
 Contracting the split edge \(uv\) in Figure 1 gives the Wagner graph \(V_8\).
 This can be checked directly from the drawing or from the edge list in
 [../proof.md](../proof.md).
+
+For a complete check, label the five unlabeled vertices \(r_1,\ldots,r_5\)
+so that the clockwise boundary order in the published figure is
+\[
+u,v,r_1,r_2,q,r_3,r_4,p,r_5.
+\]
+An isomorphism to the graph in [../proof.md](../proof.md) is
+\[
+u\mapsto y,\quad v\mapsto x,\quad r_1\mapsto4,\quad r_2\mapsto3,\quad
+q\mapsto2,\quad r_3\mapsto1,\quad r_4\mapsto5,\quad p\mapsto6,\quad
+r_5\mapsto7.
+\]
 
 The missing two observations are:
 
@@ -48,6 +66,11 @@ Its proof starts with a base graph \(G\), forms the split graph \(G^*\), deletes
 an edge \(e\) not incident to the split vertices, and writes
 \(G_1=G^*-e\). It then supposes \(G_1\) is Class 2 and invokes the Overfull
 Conjecture on \(G_1\).
+
+The exact sentence on page 208 is: "Then, according to the Overfull
+Conjecture, \(G_1\) has an overfull subgraph \(H\) with
+\(\Delta(H)=\Delta(G_1)=\Delta(G)\)." No degree hypothesis for the
+\((n+1)\)-vertex graph \(G_1\) is checked before this invocation.
 
 That invocation is not justified at the endpoint created by the split.
 If \(G\) has \(n\) vertices, then \(G_1\) has \(n+1\) vertices. From
