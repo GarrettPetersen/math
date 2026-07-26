@@ -158,6 +158,8 @@ still-open Overfull Conjecture.
 - [assets/qa](assets/qa) - feed, mobile, and thumbnail legibility checks;
 - [notes/literature-audit.md](notes/literature-audit.md) - audit of the 1997
   argument and subsequent papers;
+- [references/README.md](references/README.md) - primary-source citation,
+  retrieval information, and checksum;
 - [notes/social-thread.md](notes/social-thread.md) - a self-contained proposed
   X thread.
 
