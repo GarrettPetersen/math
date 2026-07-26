@@ -1,0 +1,9 @@
+The Wagner graph gives a nine-vertex counterexample to vertex splitting.
+
+The counterexample already appears in Hilton and Zhao's original Figure 1.
+
+A strict-inequality gap invalidates the claimed Overfull implication.
+
+The implication is repaired under Delta > (n+1)/3.
+
+Exhaustive verification proves minimum base order eight.

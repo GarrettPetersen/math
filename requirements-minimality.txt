@@ -1,0 +1,2 @@
+# Version used for the minimum-order verification reported in the manuscript.
+networkx==3.6.1

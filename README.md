@@ -103,6 +103,7 @@ admissible base graph of order below eight, every canonical vertex split, and
 every edge deletion:
 
 ```console
+$ python3 -m pip install -r requirements-minimality.txt
 $ python3 verify_minimality.py
 MINIMALITY VERIFIED
 Admissible base graphs of order < 8: 6
@@ -146,6 +147,8 @@ still-open Overfull Conjecture.
 - [verify.py](verify.py) - dependency-free exhaustive verification;
 - [verify_minimality.py](verify_minimality.py) - exhaustive minimum-order
   verification;
+- [requirements-minimality.txt](requirements-minimality.txt) - tested
+  dependency for the minimum-order verification;
 - [graph_tools.py](graph_tools.py) - shared edge-coloring utilities;
 - [search.py](search.py) - SAT search used to find the witness;
 - [assets/counterexample-diagram.png](assets/counterexample-diagram.png) -
