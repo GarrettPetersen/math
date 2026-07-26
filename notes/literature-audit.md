@@ -24,8 +24,8 @@ The missing two observations are:
 1. \(V_8\) is Class 1. Its twelve edges split into the perfect matchings
    \[
    \{01,23,45,67\},\quad
-   \{04,12,37,56\},\quad
-   \{07,15,26,34\}.
+   \{07,12,34,56\},\quad
+   \{04,15,26,37\}.
    \]
 2. Its parameters satisfy the strict hypothesis:
    \[

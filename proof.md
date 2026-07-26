@@ -1,6 +1,6 @@
 # A counterexample to the Hilton–Zhao vertex-splitting conjecture
 
-**Date:** 23 July 2026
+**Date:** 26 July 2026
 
 ## The conjecture
 
@@ -22,8 +22,8 @@ It is connected and cubic. It is Class 1, as witnessed by the following partitio
 \[
 \begin{aligned}
 M_1&=\{01,23,45,67\},\\
-M_2&=\{04,12,37,56\},\\
-M_3&=\{07,15,26,34\}.
+M_2&=\{07,12,34,56\},\\
+M_3&=\{04,15,26,37\}.
 \end{aligned}
 \]
 

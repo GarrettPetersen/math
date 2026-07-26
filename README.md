@@ -2,9 +2,35 @@
 
 This repository gives a nine-vertex counterexample to the Hilton-Zhao
 vertex-splitting conjecture. The construction is hand-checkable and is accompanied
-by an independent exhaustive verifier.
+by a complete paper and two independent exhaustive verification paths.
 
 ![The counterexample, from the Wagner graph to a noncritical split graph](assets/counterexample-diagram.png)
+
+## Paper
+
+The full ten-page manuscript is available as:
+
+- [compiled PDF](output/pdf/hilton-zhao-counterexample.pdf);
+- [LaTeX source](paper/hilton-zhao-counterexample.tex);
+- [BibTeX database](paper/references.bib).
+
+In addition to the counterexample, the paper:
+
+- proves directly that the split graph is not critical;
+- identifies it with Figure 1 of Hilton and Zhao's 1997 paper;
+- isolates the strict-inequality gap in the claimed deduction from the
+  Overfull Conjecture;
+- proves the repaired conditional implication with
+  \(\Delta>(n+1)/3\);
+- audits which later literature claims require correction; and
+- verifies that order eight is the minimum possible base order.
+
+To rebuild the PDF with [Tectonic](https://tectonic-typesetting.github.io/):
+
+```console
+cd paper
+tectonic --outdir ../output/pdf hilton-zhao-counterexample.tex
+```
 
 ## Result
 
@@ -72,6 +98,20 @@ It requires NetworkX and python-sat:
 python3 -m pip install -r requirements-search.txt
 ```
 
+The minimality verifier uses NetworkX's graph atlas and checks every
+admissible base graph of order below eight, every canonical vertex split, and
+every edge deletion:
+
+```console
+$ python3 verify_minimality.py
+MINIMALITY VERIFIED
+Admissible base graphs of order < 8: 6
+Canonical vertex splits tested: 184
+Split-graph isomorphism types: 10
+Every split graph is delta-critical.
+Therefore the Wagner witness has minimum possible base order 8.
+```
+
 ## Why the original paper did not catch it
 
 The same graph already appears as Figure 1 in Hilton and Zhao's 1997 paper.
@@ -97,8 +137,16 @@ still-open Overfull Conjecture.
 
 ## Repository contents
 
+- [output/pdf/hilton-zhao-counterexample.pdf](output/pdf/hilton-zhao-counterexample.pdf) -
+  compiled research paper;
+- [paper/hilton-zhao-counterexample.tex](paper/hilton-zhao-counterexample.tex) -
+  complete LaTeX manuscript;
+- [paper/references.bib](paper/references.bib) - BibTeX references;
 - [proof.md](proof.md) - complete mathematical proof;
 - [verify.py](verify.py) - dependency-free exhaustive verification;
+- [verify_minimality.py](verify_minimality.py) - exhaustive minimum-order
+  verification;
+- [graph_tools.py](graph_tools.py) - shared edge-coloring utilities;
 - [search.py](search.py) - SAT search used to find the witness;
 - [assets/counterexample-diagram.png](assets/counterexample-diagram.png) -
   publication/social-media diagram;

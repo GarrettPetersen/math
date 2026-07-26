@@ -1,0 +1,647 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\usetikzlibrary{calc,positioning}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={The Hilton-Zhao vertex-splitting conjecture is false},
+  pdfauthor={Garrett Petersen}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\D}{\Delta}
+\newcommand{\chiE}{\chi'}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\W}{W_8}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title[The Hilton--Zhao conjecture is false]
+  {The Hilton--Zhao vertex-splitting conjecture is false}
+
+\author{Garrett Petersen}
+\address{Independent researcher}
+\date{July 26, 2026}
+
+\subjclass[2020]{05C15, 05C85}
+\keywords{chromatic index, critical graph, edge coloring, overfull graph,
+vertex splitting, Wagner graph}
+
+\begin{document}
+
+\begin{abstract}
+Hilton and Zhao conjectured in 1997 that splitting any vertex of a connected
+\(\D\)-regular Class \(1\) graph \(G\) with
+\(\D>|V(G)|/3\) produces a \(\D\)-critical graph. We disprove the conjecture
+with the Wagner graph. The Wagner graph is cubic, Class \(1\), has order
+eight, and satisfies \(3>8/3\). A specified vertex split produces a graph
+\(H\) with chromatic index \(4\), but deleting one edge produces the Petersen
+graph with one vertex removed, which also has chromatic index \(4\). Thus
+\(H\) is not critical.
+
+The same split graph already appears as Figure 1 of the paper in which the
+conjecture was proposed, where it is explicitly described as noncritical.
+We identify the overlooked point: contracting the split edge gives the
+Class \(1\) Wagner graph, already inside the conjectured range. We also locate
+a strict-inequality gap in the claimed implication from the Overfull
+Conjecture and prove a corrected conditional statement with hypothesis
+\(\D>(|V(G)|+1)/3\). Finally, an exhaustive computation shows that the
+counterexample has minimum possible base order.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a simple graph \(G\), let \(\D(G)\) and \(\chiE(G)\) denote its maximum
+degree and chromatic index. Vizing's theorem gives
+\[
+  \D(G)\leq \chiE(G)\leq \D(G)+1.
+\]
+The graph is \emph{Class \(1\)} when \(\chiE(G)=\D(G)\), and \emph{Class
+\(2\)} otherwise. A connected Class \(2\) graph is
+\emph{\(\D\)-critical} when deletion of every edge lowers its chromatic index
+from \(\D+1\) to \(\D\).
+
+Let \(G\) be a graph and \(v\in V(G)\). A \emph{vertex split} at \(v\)
+replaces \(v\) by adjacent vertices \(x,y\) and partitions \(N_G(v)\) into
+two nonempty sets, one joined to \(x\) and the other to \(y\). Hilton and
+Zhao proposed the following conjecture \cite{HiltonZhao1997}.
+
+\begin{quote}
+\textbf{Hilton--Zhao vertex-splitting conjecture.}
+Let \(G\) be a connected \(\D\)-regular Class \(1\) graph of order \(n\)
+with \(\D>n/3\). Every graph obtained from \(G\) by a vertex split is
+\(\D\)-critical.
+\end{quote}
+
+The conjecture has remained active in the edge-coloring literature. Hilton
+and Zhao proved a high-degree case \cite{HiltonZhao1997}; Song proved
+additional cases under diameter and degree restrictions
+\cite{Song2002}; Cao, Chen, and Shan improved the general degree range to
+approximately \(3n/4\) \cite{CaoChenShan2022}; and two recent preprints
+improved it to approximately \(2n/3\)
+\cite{ChenCao2025,QiFeng2026}. As late as May 2026, the conjecture was still
+presented as open \cite{QiFeng2026}.
+
+We show that the conjecture is false. The counterexample is unexpectedly
+small and uses two classical graphs:
+
+\begin{theorem}\label{thm:main}
+There is a connected cubic Class \(1\) graph \(G\) of order \(8\), with
+\(3>8/3\), and a vertex split \(H\) of \(G\) such that \(H\) is not
+edge-chromatic critical.
+\end{theorem}
+
+The base graph is the Wagner graph \(\W\). The split graph \(H\) has
+\(\chiE(H)=4\), while one edge \(e\) satisfies
+\(\chiE(H-e)=4\). The construction and proof are given in
+Section~\ref{sec:counterexample}.
+
+The result has an unusual provenance. Figure 1 of Hilton and Zhao's original
+paper is exactly the graph \(H\), up to isomorphism. The paper says that this
+graph is not critical and that deleting its displayed edge \(pq\) gives the
+Petersen graph with one vertex removed. However, the example is interpreted
+only as evidence that the constant \(1/3\) cannot be reduced substantially.
+The missing observation is that contracting the displayed split edge gives
+\(\W\), which is Class \(1\) and satisfies the conjecture's strict
+hypothesis.
+
+Our other contributions are as follows.
+\begin{itemize}
+  \item We locate the precise domain error in the 1997 claim that the
+  Overfull Conjecture implies the vertex-splitting conjecture.
+  \item We repair the implication by replacing \(\D>n/3\) with
+  \(\D>(n+1)/3\).
+  \item We audit the status of the later partial results; their proved
+  high-degree theorems remain valid.
+  \item We verify by exhaustive enumeration that no counterexample has a
+  base graph of order less than \(8\).
+\end{itemize}
+
+All graph data and verification programs are available at
+\url{https://github.com/GarrettPetersen/math}.
+
+\section{Definitions and elementary facts}\label{sec:preliminaries}
+
+All graphs are finite, simple, and undirected. A matching contains at most
+\(\floor{|V(G)|/2}\) edges, so
+\begin{equation}\label{eq:matching-bound}
+  \chiE(G)\geq
+  \left\lceil
+    \frac{|E(G)|}{\floor{|V(G)|/2}}
+  \right\rceil.
+\end{equation}
+A graph \(G\) is \emph{overfull} when
+\[
+  |E(G)|>\D(G)\floor{|V(G)|/2}.
+\]
+Equation~\eqref{eq:matching-bound} shows that every overfull graph is Class
+\(2\). In particular, an overfull graph has odd order.
+
+If \(G\) is \(\D\)-regular and Class \(1\), then every color class in a
+\(\D\)-edge-coloring is a perfect matching. Hence \(G\) has even order.
+If \(G^\star\) is obtained by splitting one vertex of such a graph \(G\),
+then
+\[
+  |V(G^\star)|=|V(G)|+1,\qquad
+  |E(G^\star)|=\frac{\D|V(G)|}{2}+1.
+\]
+Thus \(G^\star\) is overfull by exactly one edge.
+
+We use two standard descriptions. The Wagner graph \(\W\) has vertex set
+\(\mathbb Z_8\), the cycle edges \(i(i+1)\) modulo \(8\), and the four
+opposite edges
+\[
+  04,\quad 15,\quad 26,\quad 37.
+\]
+The Petersen graph is cubic, has girth \(5\), is non-Hamiltonian, and is not
+3-edge-colorable. For the last fact, in any 3-edge-coloring of a cubic graph,
+any two color classes form a spanning 2-factor of even cycles. Every
+2-factor of the Petersen graph consists of two \(5\)-cycles, a contradiction.
+
+\section{The Wagner counterexample}\label{sec:counterexample}
+
+The Wagner graph is connected and cubic. It is Class \(1\), as witnessed by
+the following partition of its edge set into three perfect matchings:
+\begin{align*}
+  M_1&=\{01,23,45,67\},\\
+  M_2&=\{07,12,34,56\},\\
+  M_3&=\{04,15,26,37\}.
+\end{align*}
+Consequently, the base graph satisfies every hypothesis of the conjecture:
+\[
+  |V(\W)|=8,\qquad \D(\W)=3,\qquad
+  \chiE(\W)=3,\qquad 3>\frac83.
+\]
+
+Split vertex \(0\) into adjacent vertices \(x,y\), assign the neighbor \(4\)
+to \(x\), and assign the neighbors \(1,7\) to \(y\). Let \(H\) be the
+resulting graph. Its edge set is
+\begin{equation}\label{eq:Hedges}
+\begin{split}
+E(H)=\{&
+12,23,34,45,56,67,15,26,37,\\
+&x4,xy,y1,y7
+\}.
+\end{split}
+\end{equation}
+The construction is shown in Figure~\ref{fig:construction}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  scale=0.86,
+  every node/.style={transform shape},
+  vertex/.style={circle,draw=black,fill=white,minimum size=6.5mm,
+                 inner sep=0pt,font=\small},
+  split/.style={vertex,draw=blue!65!black,fill=blue!8,line width=0.8pt},
+  edge/.style={draw=black!65,line width=0.7pt},
+  hot/.style={draw=red!75!black,line width=2pt}
+]
+  \begin{scope}[xshift=-4.1cm]
+    \foreach \name/\angle in {0/90,1/45,2/0,3/-45,4/-90,5/-135,6/180,7/135}
+      \node[vertex] (w\name) at (\angle:1.72cm) {\name};
+    \foreach \a/\b in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/0,0/4,1/5,2/6,3/7}
+      \draw[edge] (w\a)--(w\b);
+    \node[font=\bfseries] at (0,2.35) {Wagner graph \(\W\)};
+    \node[align=center,font=\small] at (0,-2.35)
+      {\(\chiE(\W)=3\), \(\D=3>8/3\)};
+  \end{scope}
+
+  \draw[->,line width=0.8pt] (-1.55,0)--(-0.75,0)
+    node[midway,above,font=\small] {split \(0\)};
+
+  \begin{scope}[xshift=2.15cm]
+    \node[split]  (y) at (0,1.75) {\(y\)};
+    \node[split]  (x) at (0,0.65) {\(x\)};
+    \node[vertex] (h1) at (1.45,1.25) {1};
+    \node[vertex] (h2) at (1.85,0) {2};
+    \node[vertex] (h3) at (1.45,-1.25) {3};
+    \node[vertex] (h4) at (0,-1.75) {4};
+    \node[vertex] (h5) at (-1.45,-1.25) {5};
+    \node[vertex] (h6) at (-1.85,0) {6};
+    \node[vertex] (h7) at (-1.45,1.25) {7};
+    \foreach \a/\b in {h1/h2,h2/h3,h3/h4,h4/h5,h5/h6,h6/h7,
+                       h1/h5,h3/h7,x/h4,x/y,y/h1,y/h7}
+      \draw[edge] (\a)--(\b);
+    \draw[hot] (h2)--(h6);
+    \node[font=\bfseries] at (0,2.35) {split graph \(H\)};
+    \node[align=center,font=\small] at (0,-2.35)
+      {the red edge \(26\) is not critical};
+  \end{scope}
+\end{tikzpicture}
+\caption{The Class \(1\) Wagner graph and the split graph \(H\). Edge \(26\)
+is highlighted. Edge crossings in the drawing are not vertices.}
+\label{fig:construction}
+\end{figure}
+
+\begin{lemma}\label{lem:Hindex}
+The split graph \(H\) has chromatic index \(4\).
+\end{lemma}
+
+\begin{proof}
+The graph \(H\) has \(9\) vertices, maximum degree \(3\), and \(13\) edges.
+Three matchings contain at most
+\[
+  3\floor{9/2}=12
+\]
+edges, so \(\chiE(H)\geq4\) by
+Equation~\eqref{eq:matching-bound}. Vizing's theorem gives
+\(\chiE(H)\leq\D(H)+1=4\).
+\end{proof}
+
+Let
+\[
+  Q=H-26.
+\]
+Precisely the vertices \(x,2,6\) have degree \(2\) in \(Q\), and all other
+vertices have degree \(3\).
+
+\begin{lemma}\label{lem:Qindex}
+The graph \(Q\) has chromatic index \(4\).
+\end{lemma}
+
+\begin{proof}
+Add a new vertex \(z\) adjacent to \(x,2,6\). The resulting cubic graph is
+the Petersen graph. For example, an isomorphism to the standard Petersen
+graph on vertices \(0,\ldots,9\) is
+\[
+\begin{array}{c|cccccccccc}
+  &x&y&1&2&z&4&7&5&3&6\\ \hline
+  &0&1&2&3&4&5&6&7&8&9.
+\end{array}
+\]
+
+Suppose \(Q\) had a proper 3-edge-coloring. Its \(12\) edges would split
+into three matchings, each of size at most \(4\), so every color class would
+have size \(4\). Each color class therefore misses exactly one of the nine
+vertices. Every degree-\(3\) vertex sees all three colors, while each of
+\(x,2,6\) misses one color. The three missing colors at \(x,2,6\) must
+therefore be distinct. Assign those colors to \(zx,z2,z6\), respectively.
+This extends the coloring to a 3-edge-coloring of the Petersen graph, which
+is impossible. Thus \(\chiE(Q)>3\), and Vizing's theorem gives
+\(\chiE(Q)=4\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemmas~\ref{lem:Hindex} and~\ref{lem:Qindex} give
+\[
+  \chiE(H-26)=4=\chiE(H).
+\]
+Thus \(26\) is not a critical edge, so \(H\) is not edge-chromatic critical.
+\end{proof}
+
+\section{The counterexample in the original paper}
+\label{sec:original-figure}
+
+Hilton and Zhao introduce their Figure 1 immediately before stating the
+conjecture \cite[p.~206]{HiltonZhao1997}. They say that its graph
+\(G^\star\) is obtained from a cubic graph by a vertex split, that
+\(G^\star\) is not critical, and that \(G^\star-pq\) is the Petersen graph
+with one vertex deleted. These are exactly the properties proved above.
+
+More explicitly, tracing the outer cycle and four chords of their drawing
+gives an isomorphism to the graph \(H\) in
+Equation~\eqref{eq:Hedges} under which
+\[
+  u\longmapsto y,\qquad
+  v\longmapsto x,\qquad
+  p\longmapsto 6,\qquad
+  q\longmapsto 2.
+\]
+The isomorphism extends over the five unlabeled vertices. In particular,
+their edge \(pq\) is our edge \(26\), and contracting their split edge
+\(uv\) is the same as contracting \(xy\). The contraction is the Wagner
+graph \(\W\).
+
+The paper's next paragraph says that the example shows that ``the figure
+\(1/3\) cannot be reduced significantly'' \cite[p.~207]{HiltonZhao1997}.
+That interpretation overlooks the two elementary facts displayed in
+Section~\ref{sec:counterexample}: \(\W\) is Class \(1\), and
+\(3>8/3\). Thus the example is not below the proposed threshold; it is
+already a counterexample inside the stated range.
+
+Song reproduced the same graph and the same interpretation in 2002
+\cite[Fig.~1 and p.~285]{Song2002}. Again, the contracted base graph was
+not identified as the Class \(1\) Wagner graph.
+
+\section{The Overfull implication and its repair}
+\label{sec:overfull}
+
+The Overfull Conjecture of Chetwynd and Hilton asserts that if a simple graph
+\(J\) satisfies
+\[
+  \D(J)>\frac{|V(J)|}{3},
+\]
+then \(J\) is Class \(2\) if and only if it contains an overfull subgraph
+\(K\) with \(\D(K)=\D(J)\); see
+\cite{ChetwyndHilton1986,HiltonZhao1997}. Hilton and Zhao claimed that the
+Overfull Conjecture implies their vertex-splitting conjecture
+\cite[Theorem~2]{HiltonZhao1997}.
+
+Their proof begins with an \(n\)-vertex graph \(G\), forms the
+\((n+1)\)-vertex split graph \(G^\star\), deletes an edge \(e\), and applies
+the Overfull Conjecture to \(G^\star-e\). The stated hypothesis
+\(\D(G)>n/3\) does not justify that application: what is required is
+\[
+  \D(G^\star-e)>\frac{n+1}{3}.
+\]
+For the Wagner witness, \(G^\star-26\) has order \(9\) and maximum degree
+\(3\), so it lies exactly at the excluded boundary:
+\[
+  3=\frac93,\qquad\text{not}\qquad 3>\frac93.
+\]
+
+The rest of the implication can be recovered after correcting the
+threshold. We give a self-contained proof.
+
+\begin{lemma}\label{lem:no-bridge}
+A connected \(\D\)-regular Class \(1\) graph with \(\D\geq2\) has no bridge.
+\end{lemma}
+
+\begin{proof}
+Let \(\varphi\) be a \(\D\)-edge-coloring. Every color class is a perfect
+matching. Suppose \(e\) is a bridge, and let \(A,B\) be the two components
+of \(G-e\). The degree sum over \(A\) gives
+\[
+  \D|A|=2|E(G[A])|+1.
+\]
+Hence both \(\D\) and \(|A|\) are odd; similarly, \(|B|\) is odd. Choose a
+color different from \(\varphi(e)\). Its perfect matching avoids \(e\), so
+it would restrict to a perfect matching on each of the odd sets \(A,B\), a
+contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:repaired}
+Assume the Overfull Conjecture. Let \(G\) be a connected
+\(\D\)-regular Class \(1\) graph of order \(n\), where
+\[
+  \D>\frac{n+1}{3}.
+\]
+Every graph obtained from \(G\) by a vertex split is \(\D\)-critical.
+\end{theorem}
+
+\begin{proof}
+Let \(G^\star\) be obtained by splitting a vertex into adjacent vertices
+\(a,b\). The graph \(G^\star\) is overfull by exactly one edge, hence is
+Class \(2\).
+
+First consider an edge incident with \(a\) or \(b\). A
+\(\D\)-edge-coloring of \(G\) induces one on \(G^\star-ab\). If an edge
+incident with \(a\), other than \(ab\), is deleted, move its former color to
+\(ab\); that color is absent at both \(a\) and \(b\). The same argument
+works at \(b\). Thus deletion of any edge incident with \(a\) or \(b\)
+leaves a Class \(1\) graph.
+
+Now let \(e\) be an edge not incident with \(a,b\), and put
+\(Q=G^\star-e\). The graph \(Q\) is connected: otherwise contraction of
+\(ab\) would show that \(e\) is a bridge of \(G\), contrary to
+Lemma~\ref{lem:no-bridge}. Also,
+\[
+  |V(Q)|=n+1,\qquad
+  |E(Q)|=\frac{\D n}{2}
+  =\D\floor{\frac{n+1}{2}},
+\]
+so \(Q\) is not overfull.
+
+Suppose for a contradiction that \(Q\) is Class \(2\). The corrected degree
+hypothesis allows the Overfull Conjecture to be applied to \(Q\). Thus \(Q\)
+contains an overfull subgraph with maximum degree \(\D\). Taking the
+subgraph induced by the same vertex set, let \(K=Q[S]\) be such a subgraph.
+It is proper because \(Q\) itself is not overfull.
+
+Both \(a\) and \(b\) lie in \(S\). Indeed, if one is absent, then \(K\)
+embeds in the Class \(1\) graph \(G\) after identifying the other split
+vertex with the original vertex. Every subgraph of \(G\) is
+\(\D\)-edge-colorable and therefore cannot be overfull.
+
+Because \(Q\) is connected and \(K\) is proper, at least one edge joins
+\(S\) to its complement. Moreover,
+\[
+  \bigl(\D-d_Q(a)\bigr)+\bigl(\D-d_Q(b)\bigr)
+  =2\D-(\D+2)=\D-2.
+\]
+Consequently,
+\begin{align*}
+  2|E(K)|
+   &=\sum_{v\in S}d_Q(v)-|E_Q(S,V(Q)\setminus S)|\\
+   &\leq \D|S|-(\D-2)-1\\
+   &=\D(|S|-1)+1.
+\end{align*}
+An overfull graph has odd order, and overfullness would require
+\[
+  2|E(K)|>\D(|S|-1).
+\]
+Both sides before the strict inequality are even, so this requires
+\(2|E(K)|\geq\D(|S|-1)+2\), a contradiction. Hence \(Q\) is Class \(1\).
+Every edge of \(G^\star\) is critical.
+\end{proof}
+
+The original and repaired thresholds differ only in the integral boundary
+case
+\[
+  3\D=n+1.
+\]
+The Wagner graph has \(3\D=9=n+1\), so the counterexample lies precisely in
+the gap. In particular, the counterexample does not disprove the Overfull
+Conjecture: the relevant Class \(2\) graph \(H-26\) has
+\(\D=|V(H-26)|/3\), outside its strict domain.
+
+\section{Minimality}\label{sec:minimality}
+
+The Wagner example has minimum possible base order. The core disproof does
+not depend on this fact, but minimality helps explain why the example is a
+natural boundary obstruction.
+
+\begin{proposition}\label{prop:minimal}
+If a graph satisfying the hypotheses of the Hilton--Zhao vertex-splitting
+conjecture has order less than \(8\), then every one of its vertex splits is
+critical. Hence the base order \(8\), and split-graph order \(9\), in
+Theorem~\ref{thm:main} are minimum.
+\end{proposition}
+
+\begin{proof}
+A regular Class \(1\) graph has even order, and a nontrivial vertex split
+requires \(\D\geq2\). For base order less than \(8\), only orders \(4\) and
+\(6\) remain. The connected regular candidates satisfying \(\D>n/3\) are
+listed in Table~\ref{tab:minimality}. They are the complete list up to
+isomorphism.
+
+For a vertex of degree \(\D\), there are
+\(2^{\D-1}-1\) nontrivial neighborhood partitions modulo interchanging the
+two split vertices. We generated every such split and tested
+\(\D\)-edge-colorability by exhaustive backtracking. For each split graph,
+the program first verified that it is not \(\D\)-edge-colorable, then
+deleted each edge in turn and found a \(\D\)-edge-coloring. Thus all \(184\)
+canonical splits are \(\D\)-critical. They form \(10\) split-graph
+isomorphism types.
+
+The enumeration uses the NetworkX graph atlas, which contains every
+unlabeled graph of order at most \(7\)
+\cite{ReadWilson1998,HagbergSchultSwart2008}. The complete executable check
+is \texttt{verify\_minimality.py} in the accompanying repository.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exhaustive verification below base order \(8\). Here \(M\) denotes
+a perfect matching of \(K_6\).}
+\label{tab:minimality}
+\begin{tabular}{@{}cclrr@{}}
+\toprule
+\(n\)&\(\D\)&base graphs&canonical splits&split types\\
+\midrule
+4&2&\(C_4\)&4&1\\
+4&3&\(K_4\)&12&1\\
+6&3&triangular prism, \(K_{3,3}\)&36&3\\
+6&4&\(K_6-M\)&42&3\\
+6&5&\(K_6\)&90&2\\
+\midrule
+&&total&184&10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Consequences for the literature}\label{sec:literature}
+
+The disproof changes the status of the full conjecture, but it does not
+invalidate the established high-degree theorems. Table~\ref{tab:literature}
+separates the statements requiring correction from the results that remain
+intact.
+
+\clearpage
+\begin{table}[p]
+\small
+\caption{Status of the principal works directly concerning the vertex-splitting
+conjecture. Thresholds are paraphrased using the order of the base graph;
+the papers use slightly different conventions.}
+\label{tab:literature}
+
+\begin{tabularx}{\textwidth}{@{}L{0.22\textwidth}Y@{}}
+\toprule
+Work&Consequence of Theorem~\ref{thm:main}\\
+\midrule
+Hilton--Zhao (1997)
+\cite{HiltonZhao1997}
+&
+Conjecture 1 is false. Figure 1 is already a counterexample. The claimed
+implication from the Overfull Conjecture has the domain gap repaired in
+Theorem~\ref{thm:repaired}. Their unconditional high-degree theorem is not
+affected.\\[3pt]
+
+Song (2002)
+\cite{Song2002}
+&
+The paper repeats the conjecture, the claimed Overfull implication, and the
+interpretation of the same Figure 1. Those contextual statements require
+correction. Song's theorems under additional diameter, degree, or split
+conditions remain valid; the Wagner split does not satisfy those additional
+hypotheses.\\[3pt]
+
+Cao--Chen--Shan (2022)
+\cite{CaoChenShan2022}
+&
+The paper presents the full conjecture as open and proves a high-degree
+partial case near \(3n/4\). Only the status of the full conjecture changes.
+The Wagner graph has degree ratio \(3/8\), outside the proved range.\\[3pt]
+
+Chen--Cao (2025)
+\cite{ChenCao2025}
+&
+The preprint states the conjecture and proves a stronger partial range near
+\(2n/3\). The proved theorem remains valid; its framing of the unrestricted
+conjecture as open requires updating.\\[3pt]
+
+Qi--Feng (2026)
+\cite{QiFeng2026}
+&
+The preprint independently presents the conjecture as open and proves a
+partial range near \(2n/3\). The theorem is unaffected; the global status
+statement is not.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\clearpage
+
+Two distinctions are important.
+
+First, a proof of a sufficient high-degree range does not logically depend
+on the full conjecture being true. Those results continue to describe
+families in which every split is critical. The present counterexample only
+shows that the range cannot be extended all the way to the proposed strict
+\(n/3\) threshold without exceptions or a stronger hypothesis.
+
+Second, the vertex-splitting conjecture and the Overfull Conjecture are not
+equivalent. The counterexample invalidates the former and the original
+claimed implication, but it lies outside the strict domain needed to test
+the latter. The Overfull Conjecture therefore remains a separate open
+problem.
+
+\section{Reproducibility and further questions}\label{sec:discussion}
+
+The repository accompanying this paper contains two logically independent
+verification paths.
+\begin{enumerate}
+  \item \texttt{verify.py} uses only the Python standard library. It checks
+  the displayed 3-edge-coloring of \(\W\), the split edge set, the
+  chromatic-index assertions by exhaustive backtracking, and the explicit
+  Petersen isomorphism.
+  \item \texttt{verify\_minimality.py} uses NetworkX to enumerate all
+  admissible base graphs below order \(8\), every canonical vertex split,
+  and every edge deletion. It verifies the counts in
+  Table~\ref{tab:minimality}.
+\end{enumerate}
+The original discovery search, which uses a SAT encoding of edge coloring,
+is also included as \texttt{search.py}. The short human proof in
+Section~\ref{sec:counterexample} does not rely on any computation.
+
+The disproof leaves a natural extremal question. Determine the least degree
+condition, or characterize the exceptional base graphs and splits, for which
+vertex splitting always produces a critical graph. Theorem~\ref{thm:repaired}
+shows conditionally that the one-integer boundary
+\(3\D=n+1\) is the only obstruction to Hilton and Zhao's proposed deduction
+from the Overfull Conjecture. The Wagner graph realizes that boundary.
+Whether there are infinite families of counterexamples, or whether the
+Wagner split belongs to a finite exceptional family, remains open.
+
+\section*{Declaration of AI assistance}
+
+OpenAI GPT-5.6 Sol was used in July 2026 to search finite regular graphs for
+candidate counterexamples, develop and execute verification code, retrieve
+and compare the cited literature, and assist with drafting and typesetting.
+All mathematical claims in this article are supported by explicit proofs or
+reproducible computations. Responsibility for the submitted version rests
+with the human author.
+
+\section*{Acknowledgments}
+
+The author welcomes independent verification and corrections. No claim in
+this article depends on the output of a language model without an explicit
+mathematical or computational check.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
